@@ -218,6 +218,7 @@ code,
   box-shadow: 0 0 0 0 var(--clr-primary-glow);
 
   &:hover {
+    color: #06150f;
     transform: translateY(-2px);
     box-shadow: 0 8px 32px var(--clr-primary-glow);
   }
