@@ -4,15 +4,15 @@ A unique personal portfolio website built with **Angular 21** and **Angular Mate
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Framework | Angular 21 (standalone components, no NgModules) |
-| UI Library | Angular Material 3 (custom `$cyan-palette` theme) |
-| Routing | Angular Router with lazy-loaded `HomeComponent` + `@defer` viewport loading |
-| State / Animation | Angular Animations, `signal()`-based theme service |
-| Styling | SCSS with custom CSS variables — dark-first, light mode toggle |
-| Fonts | Inter (UI) + JetBrains Mono (code/labels) |
-| Background | Custom Canvas particle effect (no external library) |
+| Layer             | Technology                                                                  |
+| ----------------- | --------------------------------------------------------------------------- |
+| Framework         | Angular 21 (standalone components, no NgModules)                            |
+| UI Library        | Angular Material 3 (custom `$cyan-palette` theme)                           |
+| Routing           | Angular Router with lazy-loaded `HomeComponent` + `@defer` viewport loading |
+| State / Animation | Angular Animations, `signal()`-based theme service                          |
+| Styling           | SCSS with custom CSS variables — dark-first, light mode toggle              |
+| Fonts             | Inter (UI) + JetBrains Mono (code/labels)                                   |
+| Background        | Custom Canvas particle effect (no external library)                         |
 
 ## Project structure
 
@@ -59,14 +59,14 @@ ng serve
 
 All portfolio content is in one file — **`src/app/data/portfolio.ts`**. Edit the exported constants:
 
-| Export | What it controls |
-|---|---|
-| `PERSONAL` | Name, title, tagline, email, location, social links |
-| `SKILLS` | Skill chips shown in the About section |
-| `EXPERIENCE` | Work history timeline |
-| `PROJECTS` | Bento-grid project cards |
-| `EDUCATION` | Education entries |
-| `WRITING` | Articles / research list |
+| Export       | What it controls                                    |
+| ------------ | --------------------------------------------------- |
+| `PERSONAL`   | Name, title, tagline, email, location, social links |
+| `SKILLS`     | Skill chips shown in the About section              |
+| `EXPERIENCE` | Work history timeline                               |
+| `PROJECTS`   | Bento-grid project cards                            |
+| `EDUCATION`  | Education entries                                   |
+| `WRITING`    | Articles / research list                            |
 
 > **GitHub URL:** Search for `YOUR_GITHUB_USERNAME` in `portfolio.ts` and `contact.component.ts` and replace with your real GitHub profile URL.
 

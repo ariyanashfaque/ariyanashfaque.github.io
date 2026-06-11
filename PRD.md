@@ -1,4 +1,5 @@
 # Portfolio PRD — Ariyan Ashfaque
+
 > This document defines the product, content, and design strategy for ariyanashfaque.dev.
 > It is the single source of truth for what to build and why.
 
@@ -14,12 +15,12 @@ The portfolio must be honest about that. It should feel like the work of someone
 
 ## 2. Target Audience
 
-| Reader | What they want to know |
-|---|---|
-| Engineering hiring manager | Can he lead a team and own architecture end-to-end? |
-| CTO / Startup founder | Can he build something real without handholding? |
-| Contract client | Does he understand my problem domain (enterprise, compliance, mobile)? |
-| Peer engineer | What does his tech depth actually look like? |
+| Reader                     | What they want to know                                                 |
+| -------------------------- | ---------------------------------------------------------------------- |
+| Engineering hiring manager | Can he lead a team and own architecture end-to-end?                    |
+| CTO / Startup founder      | Can he build something real without handholding?                       |
+| Contract client            | Does he understand my problem domain (enterprise, compliance, mobile)? |
+| Peer engineer              | What does his tech depth actually look like?                           |
 
 ---
 
@@ -34,6 +35,7 @@ This is not a junior-to-mid portfolio. It is the portfolio of someone who has go
 ## 4. Personality Signals (Derived from Research)
 
 ### From GitHub
+
 - **Three Google Maps repos** (Google-Maps, google-maps-current-location, capacitor-custom-google-maps) → signature skill is geospatial. This is not a checkbox, it is a deep specialism — 1000–2000 live markers, custom clustering, polygon zone management.
 - **ionic7-angular17-poc** created December 2023 — both Ionic 7 and Angular 17 were brand-new. Pattern: early adopter, deliberate experimenter.
 - **Pair Extraordinaire ×3, Pull Shark ×3** — active code reviewer, not a lone-wolf coder. Team mentality is real.
@@ -41,6 +43,7 @@ This is not a junior-to-mid portfolio. It is the portfolio of someone who has go
 - Portfolio site exists at `ariyan-ashfaque.github.io/Portfolio-Master` — this is his second portfolio. He has been thinking about personal brand for a while.
 
 ### From Stack Overflow (since 2019)
+
 - Account created 2019 — was asking Angular/Ionic questions **before he started building publicly on GitHub (2022)**. Three years of learning in the community before publishing his own code.
 - Top tags: **angular, ionic4, rxjs, angularjs, node.js, ngrx-store, redux-devtools** → not a generalist "full stack" person. A deep Angular ecosystem specialist who also writes backend.
 - High-quality questions (scores 4–6) — thoughtful, precise communicator who does their research before asking.
@@ -48,6 +51,7 @@ This is not a junior-to-mid portfolio. It is the portfolio of someone who has go
 - Reputation 163 with 9 bronze + 1 silver in ~6 years — low volume, high intention.
 
 ### From LinkedIn + Resume
+
 - 5 years at ImpleVista → not a job-hopper. Long-horizon builder.
 - Led a 10+ person squad → management credibility alongside technical credibility.
 - Delivered to 4+ countries, enterprise clients (Holcim) → globally deployed software, not side projects.
@@ -55,6 +59,7 @@ This is not a junior-to-mid portfolio. It is the portfolio of someone who has go
 - Uses GitHub Copilot + Claude **daily** — AI-native workflow, not AI-curious.
 
 ### Inferred Personality
+
 - **Quiet craftsman** — ships enterprise software but doesn't broadcast it.
 - **Deep specialist** — Angular/Ionic/Firebase/GCP is the core, not a jumble of frameworks.
 - **Team-oriented** — led, mentored, reviewed. Not a "10x individual" stereotype.
@@ -66,15 +71,18 @@ This is not a junior-to-mid portfolio. It is the portfolio of someone who has go
 ## 5. Content Strategy
 
 ### Hero Section
+
 - Opening line is a **declaration**, not a description: "From architecture to deployment."
 - Supporting: Senior Software Engineer | 5+ years | Angular / Firebase / GCP
 - Proof point: "Deployed to 4+ countries. Used by thousands."
 - CTA: View my work / Get in touch
 
 ### About Section — Human Voice, Not LinkedIn Summary
+
 **Do not write a LinkedIn summary. Write a first-person story.**
 
 Narrative arc:
+
 1. The work: what I actually do (build enterprise platforms)
 2. The signature skill: Google Maps / geospatial is a real differentiator — name it explicitly
 3. The community: SO since 2019, learned in public before building in public
@@ -83,6 +91,7 @@ Narrative arc:
 6. The approach: long-term ownership, not sprint-to-sprint delivery
 
 ### Projects Section — HIERARCHY (Critical)
+
 Not a flat grid. A hierarchy that communicates weight and impact:
 
 **Tier 1 — Flagship (full-width, hero card):**
@@ -97,15 +106,19 @@ Traffic Congestion Genetic Algorithm paper. A single compact horizontal card —
 **Visual logic:** A reader's eye should follow: hero → secondary → research. The hierarchy communicates "this is where I spent my best work" without saying it.
 
 ### Experience Section
+
 Keep the alternating timeline. Rewrite bullet points to be active and first-person:
+
 - "Led" not "Responsibilities included"
 - Numbers front-loaded ("60% improvement in delivery efficiency" → lead with the number)
 - Stories, not lists where possible
 
 ### Writing & Research
+
 Rename "Writing" to "Writing & Research". Add the SO context: contributing answers, not just building.
 
 ### Contact Section
+
 - Email as primary CTA (already correct)
 - LinkedIn, GitHub, Stack Overflow — all three
 - Short, honest closer: "I'm looking for senior engineering or team lead roles where I can own the architecture, not just implement tickets."
@@ -115,12 +128,14 @@ Rename "Writing" to "Writing & Research". Add the SO context: contributing answe
 ## 6. Design System
 
 ### Typography
+
 - **Headlines:** Inter Black (900) — bold, confident, maximum weight
 - **Body:** Inter Regular (400), `text-align: justify` — precision, not casualness
 - **Labels / metadata:** JetBrains Mono — dates, tags, section counters
 - **Callout quotes / signature facts:** Inter Italic, large, teal — break the grid visually
 
 ### Visual Hierarchy Rules
+
 1. **BOG PRO must be the largest card on any screen** — no competitor for visual weight in the projects section
 2. Section numbers are decorative backgrounds (large, faint) — `0x` watermarks
 3. The hero name "Ashfaque" gets the gradient; "Ariyan" stays white — asymmetric emphasis
@@ -128,6 +143,7 @@ Rename "Writing" to "Writing & Research". Add the SO context: contributing answe
 5. Teal should be used sparingly — it marks **signal**, not decoration
 
 ### Color Usage
+
 - **Teal `#1DE9B6`** — primary action, company names, active states, gradient text
 - **White `#E8F5E9`** — headings
 - **Muted `#7A9E8A`** — body copy, descriptions
@@ -135,6 +151,7 @@ Rename "Writing" to "Writing & Research". Add the SO context: contributing answe
 - **Background `#060D09`** — near-black with a green undertone
 
 ### Animations
+
 - Scroll-reveal: `translateY(36px)` → `translateY(0)` on viewport entry, 600ms ease-out
 - Stagger project cards top-to-bottom (Tier 1 first, 80ms offset each)
 - Hero name: letters or words slide in on load
@@ -142,6 +159,7 @@ Rename "Writing" to "Writing & Research". Add the SO context: contributing answe
 - Hover on project cards: `translateY(-4px)` + border-color transition
 
 ### Layout
+
 - Max content width: 1200px, centered
 - Hero: `min-height: 100dvh`, content left-anchored
 - Section padding: `clamp(80px, 10vw, 140px)` vertical
@@ -151,26 +169,27 @@ Rename "Writing" to "Writing & Research". Add the SO context: contributing answe
 
 ## 7. Technical Spec
 
-| Concern | Decision |
-|---|---|
-| Framework | Angular 21, standalone components, no NgModules |
-| Change detection | Zoneless (`provideZonelessChangeDetection`) |
-| State | `signal()` throughout — no RxJS Subject for UI state |
-| Lazy loading | `@defer (on viewport)` in HomeComponent |
-| Theming | Angular Material M3, `$cyan-palette`, custom CSS variables |
-| Fonts | Inter + JetBrains Mono via Google Fonts |
-| Particle BG | Custom Canvas (no external library) |
-| Animations | CSS transitions + IntersectionObserver scroll-reveal |
-| Data source | Single file: `src/app/data/portfolio.ts` |
-| Favicon | Custom SVG inline data URI — "AA" initials in teal |
-| Analytics | — (not in scope) |
-| SEO | Meta description in `index.html` |
+| Concern          | Decision                                                   |
+| ---------------- | ---------------------------------------------------------- |
+| Framework        | Angular 21, standalone components, no NgModules            |
+| Change detection | Zoneless (`provideZonelessChangeDetection`)                |
+| State            | `signal()` throughout — no RxJS Subject for UI state       |
+| Lazy loading     | `@defer (on viewport)` in HomeComponent                    |
+| Theming          | Angular Material M3, `$cyan-palette`, custom CSS variables |
+| Fonts            | Inter + JetBrains Mono via Google Fonts                    |
+| Particle BG      | Custom Canvas (no external library)                        |
+| Animations       | CSS transitions + IntersectionObserver scroll-reveal       |
+| Data source      | Single file: `src/app/data/portfolio.ts`                   |
+| Favicon          | Custom SVG inline data URI — "AA" initials in teal         |
+| Analytics        | — (not in scope)                                           |
+| SEO              | Meta description in `index.html`                           |
 
 ---
 
 ## 8. Content — Final Copy
 
 ### About Body Text (First-Person)
+
 ```
 I've spent the last five years building one thing: software that actually ships to real people,
 at real scale. Not demos. Not prototypes. Platforms.
@@ -194,6 +213,7 @@ If there's a theme: I care about the work more than the profile.
 ```
 
 ### Signature Skill Callout
+
 ```
 Geospatial engineering at scale:
 1,000–2,000 live map markers. Custom clustering.
@@ -201,6 +221,7 @@ Polygon zone management. Offline-capable field apps.
 ```
 
 ### Contact Closer
+
 ```
 I'm looking for senior engineering or team lead roles where I can own the architecture end-to-end —
 not just implement tickets. Angular, Firebase, GCP, cross-platform mobile — these are the tools;
@@ -211,15 +232,15 @@ the real work is systems thinking.
 
 ## 9. What to Avoid
 
-| Don't | Why |
-|---|---|
-| "Passionate developer with a love for..." | Generic. Every portfolio says this. |
-| Flat project grid where all cards look equal | Destroys the hierarchy signal |
-| Skills section that lists 40+ technologies | Looks desperate, not deep |
-| Using Angular's default favicon | Screams "I used a template" |
-| Text-align: left for body copy | Makes the page feel casual, not precise |
-| Animations that play every time you scroll | Annoying after the first visit |
-| "Results-driven professional" | LinkedIn template language |
+| Don't                                        | Why                                     |
+| -------------------------------------------- | --------------------------------------- |
+| "Passionate developer with a love for..."    | Generic. Every portfolio says this.     |
+| Flat project grid where all cards look equal | Destroys the hierarchy signal           |
+| Skills section that lists 40+ technologies   | Looks desperate, not deep               |
+| Using Angular's default favicon              | Screams "I used a template"             |
+| Text-align: left for body copy               | Makes the page feel casual, not precise |
+| Animations that play every time you scroll   | Annoying after the first visit          |
+| "Results-driven professional"                | LinkedIn template language              |
 
 ---
 
