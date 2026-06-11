@@ -1,0 +1,45 @@
+name: Build & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: |
+          BASE="${{ vars.BASE_HREF }}"
+          BASE="${BASE:-/${{ github.event.repository.name }}/}"
+          npx ng build --configuration production --base-href "$BASE"
+
+      # Copy index.html → 404.html so Angular router handles all routes on GitHub Pages
+      - name: Fix SPA routing
+        run: cp dist/portfolio/browser/index.html dist/portfolio/browser/404.html
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist/portfolio/browser
+          cname: ${{ vars.CUSTOM_DOMAIN }}
