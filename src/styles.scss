@@ -1,0 +1,330 @@
+@use '@angular/material' as mat;
+
+// ─── Custom Teal/Emerald Material 3 Theme ────────────────────────────────────
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$spring-green-palette,
+    ),
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+// ─── CSS Custom Properties ────────────────────────────────────────────────────
+:root {
+  // Emerald/teal brand colors
+  --clr-primary:        #1DE9B6;
+  --clr-primary-dim:    #00BFA5;
+  --clr-primary-glow:   rgba(29, 233, 182, 0.18);
+  --clr-accent:         #69F0AE;
+  --clr-warn:           #FF5252;
+
+  // Dark theme surfaces
+  --clr-bg:             #060D09;
+  --clr-surface:        #0C1810;
+  --clr-surface-2:      #122016;
+  --clr-surface-3:      #1A2D1F;
+  --clr-border:         rgba(29, 233, 182, 0.12);
+  --clr-border-hover:   rgba(29, 233, 182, 0.35);
+
+  // Typography
+  --clr-text:           #E8F5E9;
+  --clr-text-muted:     #7A9E8A;
+  --clr-text-faint:     #456054;
+
+  // Glass morphism
+  --glass-bg:           rgba(12, 24, 16, 0.65);
+  --glass-blur:         18px;
+  --glass-border:       1px solid rgba(29, 233, 182, 0.14);
+
+  // Spacing / radius
+  --radius-sm:          6px;
+  --radius-md:          12px;
+  --radius-lg:          20px;
+  --radius-xl:          32px;
+
+  // Transitions
+  --ease-out:           cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce:        cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast:      180ms;
+  --duration-med:       320ms;
+  --duration-slow:      600ms;
+
+  color-scheme: dark;
+}
+
+// Light mode override
+html.light-mode {
+  --clr-bg:           #F0FFF8;
+  --clr-surface:      #FFFFFF;
+  --clr-surface-2:    #F4FBF7;
+  --clr-surface-3:    #E8F5EE;
+  --clr-border:       rgba(0, 105, 75, 0.14);
+  --clr-border-hover: rgba(0, 105, 75, 0.35);
+  --clr-primary:      #007A5E;
+  --clr-primary-dim:  #00897B;
+  --clr-primary-glow: rgba(0, 122, 94, 0.12);
+  --glass-bg:         rgba(255, 255, 255, 0.72);
+  --glass-border:     1px solid rgba(0, 105, 75, 0.14);
+  --clr-text:         #0A1F14;
+  --clr-text-muted:   #3D6B52;
+  --clr-text-faint:   #99C4AD;
+
+  color-scheme: light;
+}
+
+// ─── Reset & Base ─────────────────────────────────────────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100%;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+// ─── Typography Scale ─────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--clr-text);
+}
+
+h1 { font-size: clamp(2.8rem, 8vw, 6rem); font-weight: 900; letter-spacing: -0.03em; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.025em; }
+h3 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 700; }
+h4 { font-size: 1.15rem; font-weight: 600; }
+
+p {
+  line-height: 1.75;
+  color: var(--clr-text-muted);
+  text-align: justify;
+  hyphens: auto;
+}
+
+a {
+  color: var(--clr-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+
+  &:hover { color: var(--clr-accent); }
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.875em;
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────────
+::-webkit-scrollbar          { width: 5px; }
+::-webkit-scrollbar-track    { background: var(--clr-bg); }
+::-webkit-scrollbar-thumb    { background: var(--clr-surface-3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--clr-primary-dim); }
+
+// ─── Selection ────────────────────────────────────────────────────────────────
+::selection {
+  background: var(--clr-primary-glow);
+  color: var(--clr-primary);
+}
+
+// ─── Utility Classes ──────────────────────────────────────────────────────────
+.text-primary  { color: var(--clr-primary) !important; }
+.text-muted    { color: var(--clr-text-muted) !important; }
+.text-accent   { color: var(--clr-accent) !important; }
+.mono          { font-family: 'JetBrains Mono', monospace; }
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--clr-primary);
+  color: #06150F;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-bounce),
+              box-shadow var(--duration-fast) var(--ease-out);
+  box-shadow: 0 0 0 0 var(--clr-primary-glow);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px var(--clr-primary-glow);
+  }
+
+  &:active { transform: translateY(0); }
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 27px;
+  background: transparent;
+  color: var(--clr-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--clr-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-bounce);
+
+  &:hover {
+    background: var(--clr-primary-glow);
+    transform: translateY(-2px);
+  }
+}
+
+// ─── Section Base ─────────────────────────────────────────────────────────────
+.section {
+  padding: clamp(80px, 10vw, 140px) clamp(20px, 6vw, 80px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--clr-primary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--clr-primary);
+  }
+}
+
+// ─── Scroll Reveal ────────────────────────────────────────────────────────────
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+
+  &.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+  &.revealed { opacity: 1; transform: translateX(0); }
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+  &.revealed { opacity: 1; transform: translateX(0); }
+}
+
+// Stagger delays
+@for $i from 1 through 8 {
+  .reveal-delay-#{$i} { transition-delay: #{$i * 80}ms; }
+}
+
+// ─── Angular Material Overrides ───────────────────────────────────────────────
+.mat-mdc-chip {
+  --mdc-chip-container-color: var(--clr-surface-2) !important;
+  --mdc-chip-label-text-color: var(--clr-primary) !important;
+  border: 1px solid var(--clr-border) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.75rem !important;
+}
+
+.mat-mdc-card {
+  background-color: var(--glass-bg) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: var(--glass-border) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+// ─── Custom Cursor ────────────────────────────────────────────────────────────
+@media (pointer: fine) {
+  body { cursor: none; }
+  a, button, [role="button"] { cursor: none; }
+}
+
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+
+  &__dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--clr-primary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 80ms ease, width 200ms ease, height 200ms ease;
+  }
+
+  &__ring {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--clr-primary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 350ms var(--ease-out),
+                width 200ms var(--ease-out),
+                height 200ms var(--ease-out),
+                opacity 200ms ease;
+    opacity: 0.6;
+  }
+
+  &.hovering .cursor__ring {
+    width: 56px;
+    height: 56px;
+    opacity: 0.9;
+  }
+
+  &.clicking .cursor__dot {
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+}

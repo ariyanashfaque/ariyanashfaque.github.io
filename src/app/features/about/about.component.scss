@@ -1,0 +1,113 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 64px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+.about-narrative {
+  font-size: clamp(0.93rem, 1.4vw, 1.02rem);
+  line-height: 1.9;
+  color: var(--clr-text-muted);
+  margin-bottom: 32px;
+  white-space: pre-line;
+  text-align: justify;
+}
+
+// Signature skill callout — distinctive, breaks the text block
+.signature-callout {
+  margin: 0 0 32px;
+  padding: 20px 22px;
+  border-left: 2.5px solid var(--clr-primary);
+  background: rgba(29, 233, 182, 0.04);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.callout-label {
+  font-size: 0.72rem;
+  color: var(--clr-primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.callout-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  li {
+    font-size: 0.88rem;
+    color: var(--clr-text-muted);
+    padding-left: 14px;
+    position: relative;
+
+    &::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--clr-primary);
+      font-size: 0.7rem;
+    }
+  }
+}
+
+.about-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.meta-item {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--clr-border);
+  padding: 10px 0;
+
+  .mono {
+    min-width: 80px;
+    font-size: 0.72rem;
+    color: var(--clr-primary);
+    letter-spacing: 0.06em;
+  }
+
+  span, a { color: var(--clr-text); }
+  a:hover { color: var(--clr-primary); }
+}
+
+.about-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 88px; // stays in view while narrative scrolls
+}
+
+.skills-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skills-cat {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clr-text-faint);
+}
+
+mat-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
